@@ -68,7 +68,7 @@ export async function registerUserController(request, response) {
 
     const token = jwt.sign(
       { email: user.email, id: user._id },
-      process.env.JSON_WEB_TOKEN_SECRET_KEY
+      process.env.JSON_WEB_TOKEN_SECRET_KEY,
     );
 
     return response.status(200).json({
@@ -280,7 +280,7 @@ export async function userAvatarController(request, response) {
         imageName,
         (error, result) => {
           //console.log(error,  res);
-        }
+        },
       );
     }
 
@@ -298,7 +298,7 @@ export async function userAvatarController(request, response) {
           imagesArr.push(result.secure_url);
           fs.unlinkSync(`uploads/${request.files[i].filename}`); //remove file from local uploads folder
           console.log(request.files[i].filename);
-        }
+        },
       );
     }
 
@@ -332,7 +332,7 @@ export async function removeImageFromCloudinary(request, response) {
       imageName,
       (error, result) => {
         //console.log(error,  res);
-      }
+      },
     );
 
     if (res) {
@@ -378,7 +378,7 @@ export async function updateUserDetails(request, response) {
         otp: verifyCode !== "" ? verifyCode : null,
         otpExpires: verifyCode !== "" ? Date.now() + 600000 : "",
       },
-      { new: true }
+      { new: true },
     );
 
     if (email !== userExist.email) {
@@ -574,7 +574,7 @@ export async function refreshToken(request, response) {
 
     const verifyToken = await jwt.verify(
       refreshToken,
-      process.env.SECRET_KEY_REFRESH_TOKEN
+      process.env.SECRET_KEY_REFRESH_TOKEN,
     );
     if (!verifyToken) {
       return response.status(401).json({
@@ -617,7 +617,7 @@ export async function userDetails(request, response) {
     const userId = request.userId; //auth middleware
 
     const user = await UserModel.findById(userId).select(
-      "-password -refresh_token"
+      "-password -refresh_token",
     );
 
     return response.json({
