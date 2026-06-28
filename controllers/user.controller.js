@@ -40,6 +40,7 @@ export async function registerUserController(request, response) {
     }
 
     const verifyCode = Math.floor(100000 + Math.random() * 900000).toString();
+    console.log(`[OTP] Registration OTP for ${email} is: ${verifyCode}`);
 
     // const salt = await bcryptjs.genSalt(10);
     // const hashPassword = await bcryptjs.hash(password, salt);
@@ -217,7 +218,7 @@ export async function loginUserController(request, response) {
 //User logout functional
 export async function logoutController(request, response) {
   try {
-    const userid = request.userid; // auth middleware
+    const userid = request.userId; // auth middleware
 
     const cookiesOption = {
       httpOnly: true,
@@ -420,6 +421,7 @@ export async function forgotPasswordController(request, response) {
       });
     } else {
       let verifyCode = Math.floor(100000 + Math.random() * 900000).toString();
+      console.log(`[OTP] Forgot password OTP for ${email} is: ${verifyCode}`);
 
       user.otp = verifyCode;
       user.otpExpires = Date.now() + 600000;
